@@ -1,0 +1,32 @@
+name: Airgap Images Sync Check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "charts/payment-api/**"
+      - "scripts/build-airgap-bundle.sh"
+      - ".github/workflows/airgap-images-check.yml"
+  pull_request:
+    paths:
+      - "charts/payment-api/**"
+      - "scripts/build-airgap-bundle.sh"
+      - ".github/workflows/airgap-images-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-images-txt:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Helm
+        uses: azure/setup-helm@bf6a7d304bc2fdb57e0331155b7ebf2c504acf0a # v4
+
+      - name: Compare helm template images against charts/payment-api/images.txt
+        run: |
+          helm template payment-api charts/payment-api             | awk '/^[[:space:]]*image:/ { gsub(/"/, "", $2); print $2 }'             | sort -u > /tmp/rendered-images.txt
+          diff -u charts/payment-api/images.txt /tmp/rendered-images.txt
