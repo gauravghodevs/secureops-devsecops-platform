@@ -448,3 +448,10 @@ All platform verification outputs and screenshots are stored under [`docs/eviden
 ### 6. Centralized Logging (Elasticsearch, Fluent Bit & Kibana)
 
 ![Kibana Payment API Container Logs](docs/evidence/screenshots/kibana-payment-api-logs.png)
+
+## Helm Chart (OCI)
+
+Install the `payment-api` chart directly from GitHub Container Registry:
+
+```bash
+helm install payment-api oci://ghcr.io/gauravghodevs/charts/payment-api --version 0.1.0 --namespace payment-api --create-namespace
