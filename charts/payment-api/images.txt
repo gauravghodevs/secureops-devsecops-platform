@@ -1,0 +1,2 @@
+busybox:1.36
+ghcr.io/gauravghodevs/secureops-payment-api:52a02d8f31ba180ddd96011dbf0e51a678f39ff1

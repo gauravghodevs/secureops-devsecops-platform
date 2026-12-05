@@ -5,7 +5,7 @@ replicaCount: 1
 
 image:
   repository: secureops-payment-api
-  tag: "latest"
+  tag: "52a02d8f31ba180ddd96011dbf0e51a678f39ff1"
   pullPolicy: IfNotPresent
 
 service:
