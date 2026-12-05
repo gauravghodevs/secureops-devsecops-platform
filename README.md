@@ -39,11 +39,11 @@ The following capabilities are implemented and tested today:
 | SAST quality gate | SonarCloud gate runs in GitHub Actions; self-hosted SonarQube SAST gate has been manually executed successfully through Tekton | `.github/workflows/payment-api-ci.yml`, `ci/tekton/payment-api-secure-pipeline.yaml`, `tools/` |
 | CycloneDX SBOM generation | Implemented | `.github/workflows/dependency-supply-chain.yml` |
 | Dependency-Track SCA gate | SBOM upload and Dependency-Track SCA gate have been manually executed successfully through Tekton | `scripts/dtrack_gate.py`, `ci/tekton/payment-api-secure-pipeline.yaml`, `tools/` |
-| Argo CD GitOps | Implemented and verified | `argocd/` |
+| Argo CD GitOps | dev overlay synced; stage and prod overlays defined | `argocd/` |
 | Terraform AWS infrastructure | Networking and compute modules plus CI validation are configured; AWS provisioning is not verified | `terraform/` and infrastructure workflow |
 | Ansible configuration management | Audit and hardening playbooks/roles are configured; host-level application is not verified | `ansible/` and infrastructure workflow |
 | Prometheus / Grafana / Alertmanager | Pods and Argo CD monitoring application were healthy in the latest reported Kind check; alert delivery still needs verification | `observability/` |
-| Centralized logging (Fluent Bit, Elasticsearch, Kibana) | Manifests written; not yet deployed or verified | `logging/` |
+| Centralized logging (Fluent Bit, Elasticsearch, Kibana) | Deployed and verified (Payment API container logs visible in Kibana) | `logging/` |
 
 ## Architecture Target
 
@@ -246,7 +246,7 @@ Application / Kubernetes
         +--> Alertmanager
 ```
 
-### Planned Centralized Logging
+### Centralized Logging
 
 ```text
 Application Logs
@@ -365,7 +365,7 @@ Jenkins execution was previously verified successfully. The Tekton PipelineRun c
 - [ ] Apply AWS infrastructure only in an explicitly approved account/environment and retain plan/apply evidence
 - [x] Add audit/hardening playbooks and CI syntax/lint checks
 - [ ] Verify hardening against a disposable target host
-- [ ] Deploy and verify centralized logging (`logging/`)
+- [x] Deploy and verify centralized logging (`logging/`)
 - [ ] Expand incident runbooks and operational automation
 - [ ] Add final architecture, validation evidence, and interview documentation
 
@@ -448,3 +448,9 @@ All platform verification outputs and screenshots are stored under [`docs/eviden
 ### 6. Centralized Logging (Elasticsearch, Fluent Bit & Kibana)
 
 ![Kibana Payment API Container Logs](docs/evidence/screenshots/kibana-payment-api-logs.png)
+
+## GitOps Pull Request Flow
+
+Configuration and image tag updates are proposed via pull requests against the GitOps manifests rather than applied directly to the cluster. GitHub Actions validates the manifests and runs security/quality gates on the PR; once merged to `main`, Argo CD detects the new commit and reconciles the `dev` overlay automatically (`stage` and `prod` overlays are defined in `kubernetes/overlays/`).
+
+> **Note on Test Suites:** The **31 pytest tests** and the **7-case gate** are separate suites—`pytest` validates application and API behavior, while the 7-case gate validates end-to-end policy and failure-handling scenarios.
