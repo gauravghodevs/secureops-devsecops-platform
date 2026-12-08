@@ -53,9 +53,3 @@ variable "authorized_ip_ranges" {
   description = "CIDR ranges permitted to reach the AKS API server."
   default     = ["10.0.0.0/24"]
 }
-
-variable "authorized_ip_ranges" {
-  type        = list(string)
-  description = "CIDR ranges permitted to reach the AKS API server."
-  default     = ["10.0.0.0/24"]
-}
