@@ -14,7 +14,7 @@ spec:
       restartPolicy: Never
       containers:
         - name: pre-upgrade-check
-          image: {{ if .Values.global.imageRegistry }}{{ .Values.global.imageRegistry }}/{{ .Values.preUpgradeHook.image }}{{ else }}{{ .Values.preUpgradeHook.image }}{{ end }}
+          image: {{ if and .Values.global.imageRegistry (ne .Values.global.imageRegistry "ghcr.io/gauravghodevs") }}{{ .Values.global.imageRegistry }}/{{ .Values.preUpgradeHook.image }}{{ else }}{{ .Values.preUpgradeHook.image }}{{ end }}
           command:
             - /bin/sh
             - -c
