@@ -47,3 +47,9 @@ variable "tags" {
   description = "Common tags applied to all resources."
   default     = {}
 }
+
+variable "authorized_ip_ranges" {
+  type        = list(string)
+  description = "CIDR ranges permitted to reach the AKS API server."
+  default     = ["10.0.0.0/24"]
+}

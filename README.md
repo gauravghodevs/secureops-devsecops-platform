@@ -22,7 +22,7 @@ The engineering goal is to build a delivery path that is:
 The following capabilities are implemented and tested today:
 
 | Capability | Status | Evidence |
-|---|---|---|
+| --- | --- | --- |
 | FastAPI payment service | Implemented | `applications/payment-api` |
 | Automated API tests | Implemented | pytest test suite |
 | Docker containerization | Implemented | `applications/payment-api/Dockerfile` |
@@ -41,9 +41,10 @@ The following capabilities are implemented and tested today:
 | Dependency-Track SCA gate | SBOM upload and Dependency-Track SCA gate have been manually executed successfully through Tekton | `scripts/dtrack_gate.py`, `ci/tekton/payment-api-secure-pipeline.yaml`, `tools/` |
 | Argo CD GitOps | Implemented and verified | `argocd/` |
 | Terraform AWS infrastructure | Networking and compute modules plus CI validation are configured; AWS provisioning is not verified | `terraform/` and infrastructure workflow |
+| Terraform Azure AKS + ACR module | Validated via `terraform fmt` and `terraform validate`; not applied to a live Azure subscription | `infra/terraform/modules/aks-acr/` |
 | Ansible configuration management | Audit and hardening playbooks/roles are configured; host-level application is not verified | `ansible/` and infrastructure workflow |
-| Prometheus / Grafana / Alertmanager | Pods and Argo CD monitoring application were healthy in the latest reported Kind check; alert delivery still needs verification | `observability/` |
-| Centralized logging (Fluent Bit, Elasticsearch, Kibana) | Manifests written; not yet deployed or verified | `logging/` |
+| Prometheus / Grafana / Alertmanager | Pods and Argo CD monitoring application were healthy in the latest reported Kind check; alert-sink receiver tested directly (`docs/evidence/alert-routing-drill.txt`); live Alertmanager dispatch still needs verification | `observability/` |
+| Centralized logging (Fluent Bit, Elasticsearch, Kibana) | Deployed and verified on Kind (`docs/evidence/2026-10-28-centralized-logging.md`) | `logging/` |
 
 ## Architecture Target
 
@@ -99,7 +100,7 @@ The first application is a small FastAPI service designed to exercise the platfo
 ### Endpoints
 
 | Endpoint | Purpose |
-|---|---|
+| --- | --- |
 | `/` | Service status |
 | `/health` | Liveness health check |
 | `/ready` | Readiness check |
@@ -292,7 +293,7 @@ Each scenario is intended to include:
 ## Technology Stack
 
 | Area | Technologies |
-|---|---|
+| --- | --- |
 | Version control | Git, GitHub |
 | Application | Python, FastAPI |
 | Testing | pytest |
@@ -455,3 +456,4 @@ Install the `payment-api` chart directly from GitHub Container Registry:
 
 ```bash
 helm install payment-api oci://ghcr.io/gauravghodevs/charts/payment-api --version 0.1.0 --namespace payment-api --create-namespace
+```
