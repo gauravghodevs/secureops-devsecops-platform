@@ -5,11 +5,13 @@ on:
     branches: [main]
     paths:
       - "terraform/**"
+      - "infra/terraform/**"
       - "ansible/**"
       - ".github/workflows/infrastructure-validation.yml"
   pull_request:
     paths:
       - "terraform/**"
+      - "infra/terraform/**"
       - "ansible/**"
       - ".github/workflows/infrastructure-validation.yml"
   workflow_dispatch:
@@ -31,6 +33,7 @@ jobs:
         module:
           - terraform/aws-networking
           - terraform/aws-compute
+          - infra/terraform/modules/aks-acr
 
     steps:
       - name: Check out source
