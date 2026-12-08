@@ -22,7 +22,7 @@ The engineering goal is to build a delivery path that is:
 The following capabilities are implemented and tested today:
 
 | Capability | Status | Evidence |
-|---|---|---|
+| --- | --- | --- |
 | FastAPI payment service | Implemented | `applications/payment-api` |
 | Automated API tests | Implemented | pytest test suite |
 | Docker containerization | Implemented | `applications/payment-api/Dockerfile` |
@@ -100,7 +100,7 @@ The first application is a small FastAPI service designed to exercise the platfo
 ### Endpoints
 
 | Endpoint | Purpose |
-|---|---|
+| --- | --- |
 | `/` | Service status |
 | `/health` | Liveness health check |
 | `/ready` | Readiness check |
@@ -293,7 +293,7 @@ Each scenario is intended to include:
 ## Technology Stack
 
 | Area | Technologies |
-|---|---|
+| --- | --- |
 | Version control | Git, GitHub |
 | Application | Python, FastAPI |
 | Testing | pytest |
