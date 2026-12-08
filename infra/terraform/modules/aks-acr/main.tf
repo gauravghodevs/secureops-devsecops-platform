@@ -14,11 +14,16 @@ resource "azurerm_container_registry" "this" {
 }
 
 resource "azurerm_kubernetes_cluster" "this" {
-  name                = var.cluster_name
-  location            = azurerm_resource_group.this.location
-  resource_group_name = azurerm_resource_group.this.name
-  dns_prefix          = var.dns_prefix
-  kubernetes_version  = var.kubernetes_version
+  name                              = var.cluster_name
+  location                          = azurerm_resource_group.this.location
+  resource_group_name               = azurerm_resource_group.this.name
+  dns_prefix                        = var.dns_prefix
+  kubernetes_version                = var.kubernetes_version
+  role_based_access_control_enabled = true
+
+  api_server_access_profile {
+    authorized_ip_ranges = var.authorized_ip_ranges
+  }
 
   default_node_pool {
     name       = "system"
